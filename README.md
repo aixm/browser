@@ -46,13 +46,13 @@ In the aixm-server directory:
 make install
 ```
 
-## Update
-In case a new version of the tool is available you can update via the following steps:
+## Updating your local environment
+In case a new version of the tool is available you can update your local checkout via the following steps:
 
 ### Update the git repository
 In the browser directory:
 ```shell script
-git pull --rebase origin master
+git pull --rebase origin main
 ```
 
 ### Stop/remove the relevant containers
@@ -82,6 +82,41 @@ docker compose up -d --force-recreate --build
 In the aixm-server directory:
 ```shell script
 make update
+```
+
+## Deploying a release
+
+Production deployment (`browser.aixm.aero`) is automated via GitHub Actions
+(`.github/workflows/deploy.yml`) — no manual rebuilding on the server.
+Pushing a version tag builds and pushes all Docker images to
+[GHCR](https://ghcr.io), then deploys to the droplet once a maintainer
+approves it.
+
+### Cutting a release
+1. Merge your changes into `main`.
+2. Tag it and push the tag:
+   ```shell script
+   git tag -a vX.Y.Z -m "Short description of the release"
+   git push origin vX.Y.Z
+   ```
+3. Watch the **Actions** tab: lint → build & push `aixm-server`/`aixm-client`
+   images in parallel → `deploy` (waits for approval).
+
+### Approving a deployment
+Once both build jobs succeed, the `deploy` job pauses waiting for review:
+1. Open the running workflow under the **Actions** tab.
+2. Click **Review deployments**, select the `production` environment.
+3. **Approve and deploy** to let it proceed and SSH-deploy to the droplet,
+   or **Reject** to cancel the run (the previous deployment keeps running
+   untouched).
+
+### Rolling back
+If a release misbehaves, SSH to the droplet and redeploy the last
+known-good tag:
+```shell script
+cd <deploy path>
+git fetch --tags && git checkout v<previous-good-version>
+make pull && make start && make migrate
 ```
 
 ### Backup DB data

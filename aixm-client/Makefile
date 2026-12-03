@@ -19,13 +19,16 @@ PACKAGE_VERSION := $(shell git describe --tags $$(git rev-list --tags --max-coun
 
 CONTAINER_NAME := aixm-client
 
-PREFIX := aixm
+REGISTRY := ghcr.io
+PREFIX := $(REGISTRY)/aixm
+REGISTRY_USERNAME ?=
+REGISTRY_PASSWORD ?=
 
 --------------------: ## --------------------
 
 .DEFAULT_GOAL := help
 
-.PHONY: help create create-no-cache run
+.PHONY: help create create-no-cache run login push pull build
 
 --------------------: ## --------------------
 
@@ -50,6 +53,21 @@ create-no-cache: ## Create without cache
 
 run: ## Run container from image
 	$(docker_bin) run -d --name $(CONTAINER_NAME) -p 80:80 $(PREFIX)/$(CONTAINER_NAME):latest
+
+--------------------: ## ------------------------------
+--------------------: ## *** REGISTRY ***
+--------------------: ## ------------------------------
+login: ## Log in to the container registry (expects REGISTRY_USERNAME + REGISTRY_PASSWORD)
+	@echo "$(REGISTRY_PASSWORD)" | $(docker_bin) login $(REGISTRY) -u "$(REGISTRY_USERNAME)" --password-stdin
+
+push: ## Push the image to the registry
+	$(docker_bin) push $(PREFIX)/$(CONTAINER_NAME):$(PACKAGE_VERSION)
+	$(docker_bin) push $(PREFIX)/$(CONTAINER_NAME):latest
+
+pull: ## Pull the image from the registry
+	$(docker_bin) pull $(PREFIX)/$(CONTAINER_NAME):latest
+
+build: login create push ## Login, build and push the image (used by CI)
 
 --------------------: ## --------------------
 --------------------: ## --------------------

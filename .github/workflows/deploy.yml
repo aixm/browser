@@ -1,0 +1,92 @@
+name: Build, push and deploy
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build-server:
+    name: Build & push aixm-server images
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+
+      - name: Install Composer dependencies
+        working-directory: aixm-server
+        run: composer install --no-progress --prefer-dist
+
+      - name: Lint (Laravel Pint)
+        working-directory: aixm-server
+        run: vendor/bin/pint --test
+
+      - name: Build and push images
+        working-directory: aixm-server
+        env:
+          REGISTRY_USERNAME: ${{ github.actor }}
+          REGISTRY_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
+        run: make build
+
+  build-client:
+    name: Build & push aixm-client image
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: aixm-client/.nvmrc
+
+      - name: Install npm dependencies
+        working-directory: aixm-client
+        run: npm ci
+
+      - name: Lint
+        working-directory: aixm-client
+        run: npm run lint
+
+      - name: Build and push image
+        working-directory: aixm-client
+        env:
+          REGISTRY_USERNAME: ${{ github.actor }}
+          REGISTRY_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
+        run: make build
+
+  deploy:
+    name: Deploy to the droplet
+    needs: [build-server, build-client]
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: SSH deploy
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          script: |
+            cd ${{ secrets.DEPLOY_PATH }}
+            git fetch --tags
+            git checkout ${{ github.ref_name }}
+            make pull
+            make start
+            make migrate

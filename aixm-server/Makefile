@@ -23,14 +23,17 @@ CONTAINER_NAME2 := aixm-nginx
 CONTAINER_NAME3 := aixm-postgres
 CONTAINER_NAME4 := aixm-redis
 
-PREFIX := aixm
+REGISTRY := ghcr.io
+PREFIX := $(REGISTRY)/aixm
+REGISTRY_USERNAME ?=
+REGISTRY_PASSWORD ?=
 
 --------------------: ## --------------------
 
 .DEFAULT_GOAL := help
 
 .PHONY: help create create-no-cache create-php start start-dev stop up \
-down dump-autoload install update
+down dump-autoload install update login push pull build
 
 --------------------: ## --------------------K
 
@@ -66,6 +69,30 @@ create-no-cache: ## Create without cache
 create-php: ## Create using cache (php only)
 	$(docker_bin) build --rm --build-arg VERSION=$(PACKAGE_VERSION) -t $(PREFIX)/$(CONTAINER_NAME1):$(PACKAGE_VERSION) \
 -t $(PREFIX)/$(CONTAINER_NAME1):latest -f ./docker/php-fpm/Dockerfile .
+
+--------------------: ## ------------------------------
+--------------------: ## *** REGISTRY ***
+--------------------: ## ------------------------------
+login: ## Log in to the container registry (expects REGISTRY_USERNAME + REGISTRY_PASSWORD)
+	@echo "$(REGISTRY_PASSWORD)" | $(docker_bin) login $(REGISTRY) -u "$(REGISTRY_USERNAME)" --password-stdin
+
+push: ## Push all images to the registry
+	$(docker_bin) push $(PREFIX)/$(CONTAINER_NAME1):$(PACKAGE_VERSION)
+	$(docker_bin) push $(PREFIX)/$(CONTAINER_NAME1):latest
+	$(docker_bin) push $(PREFIX)/$(CONTAINER_NAME2):$(PACKAGE_VERSION)
+	$(docker_bin) push $(PREFIX)/$(CONTAINER_NAME2):latest
+	$(docker_bin) push $(PREFIX)/$(CONTAINER_NAME3):$(PACKAGE_VERSION)
+	$(docker_bin) push $(PREFIX)/$(CONTAINER_NAME3):latest
+	$(docker_bin) push $(PREFIX)/$(CONTAINER_NAME4):$(PACKAGE_VERSION)
+	$(docker_bin) push $(PREFIX)/$(CONTAINER_NAME4):latest
+
+pull: ## Pull all images from the registry
+	$(docker_bin) pull $(PREFIX)/$(CONTAINER_NAME1):latest
+	$(docker_bin) pull $(PREFIX)/$(CONTAINER_NAME2):latest
+	$(docker_bin) pull $(PREFIX)/$(CONTAINER_NAME3):latest
+	$(docker_bin) pull $(PREFIX)/$(CONTAINER_NAME4):latest
+
+build: login create push ## Login, build and push all images (used by CI)
 
 --------------------: ## ------------------------------
 --------------------: ## *** START STOP ***
