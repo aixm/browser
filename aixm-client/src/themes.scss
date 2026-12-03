@@ -39,3 +39,25 @@ $dark-app-theme: mat.m2-define-dark-theme((
         @include mat.all-component-colors($dark-app-theme);
         @include mtx.all-component-colors($dark-app-theme);
 }
+
+// theme-aware colors for grid action menu items (see MtxGridMenuItem.class)
+.menu-item-primary {
+        color: mat.get-theme-color($light-app-theme, primary) !important;
+        .mat-icon {
+                color: inherit !important;
+        }
+}
+.menu-item-warn {
+        color: mat.get-theme-color($light-app-theme, warn) !important;
+        .mat-icon {
+                color: inherit !important;
+        }
+}
+.dark-app-theme {
+        .menu-item-primary {
+                color: mat.get-theme-color($dark-app-theme, primary) !important;
+        }
+        .menu-item-warn {
+                color: mat.get-theme-color($dark-app-theme, warn) !important;
+        }
+}

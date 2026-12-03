@@ -46,46 +46,49 @@ export class FeaturesComponent extends BaseGridComponent {
     {
       header: 'Operations',
       field: 'operation',
-      width: '140px',
+      width: '100px',
       pinned: 'right',
       type: 'button',
       buttons: [
         {
           type: 'icon',
-          text: 'view',
-          icon: 'visibility',
-          tooltip: 'View',
-          click: (record: Feature): void => {
-            this.edit(record, true);
-          },
-          iif: (record: Feature): boolean => {
-            return !this.allowEdit(record);
-          },
-        },
-        {
-          type: 'icon',
-          text: 'edit',
-          icon: 'edit',
-          tooltip: 'Edit',
-          click: (record: Feature): void => {
-            this.edit(record);
-          },
-          iif: (record: Feature): boolean => {
-            return this.allowEdit(record);
-          },
-        },
-        {
-          type: 'icon',
-          text: 'delete',
-          icon: 'delete',
-          tooltip: 'Delete',
-          color: 'warn',
-          click: (record: Feature): void => {
-            this.delete(record);
-          },
-          iif: (record: Feature): boolean => {
-            return this.allowEdit(record);
-          },
+          icon: 'more_vert',
+          tooltip: 'More actions',
+          children: [
+            {
+              text: 'View',
+              icon: 'visibility',
+              class: 'menu-item-primary',
+              click: (record: Feature): void => {
+                this.edit(record, true);
+              },
+              iif: (record: Feature): boolean => {
+                return !this.allowEdit(record);
+              },
+            },
+            {
+              text: 'Edit',
+              icon: 'edit',
+              class: 'menu-item-primary',
+              click: (record: Feature): void => {
+                this.edit(record);
+              },
+              iif: (record: Feature): boolean => {
+                return this.allowEdit(record);
+              },
+            },
+            {
+              text: 'Delete',
+              icon: 'delete',
+              class: 'menu-item-warn',
+              click: (record: Feature): void => {
+                this.delete(record);
+              },
+              iif: (record: Feature): boolean => {
+                return this.allowEdit(record);
+              },
+            },
+          ],
         },
       ], sortable: false
     },

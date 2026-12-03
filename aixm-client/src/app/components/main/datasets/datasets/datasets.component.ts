@@ -43,82 +43,93 @@ export class DatasetsComponent extends BaseGridComponent {
     {
       header: 'Operations',
       field: 'operation',
-      width: '275px',
+      width: '100px',
       pinned: 'right',
       type: 'button',
       buttons: [
         {
           type: 'icon',
-          text: 'view',
-          icon: 'visibility',
-          tooltip: 'View',
-          click: (record: Dataset): void => {
-            this.edit(record, true);
-          },
-          iif: (record: Dataset): boolean => {
-            return !this.allowEdit(record);
-          },
-        },
-        {
-          type: 'icon',
-          text: 'edit',
-          icon: 'edit',
-          tooltip: 'Edit',
-          click: (record: Dataset): void => {
-            this.edit(record);
-          },
-          iif: (record: Dataset): boolean => {
-            return this.allowEdit(record) && !this.isError(record);
-          },
-        },
-        {
-          type: 'icon',
-          text: 'browse',
-          icon: 'web',
-          tooltip: 'Browse',
-          click: (record: Dataset): void => {
-            this.browse(record);
-          },
-          iif: (record: Dataset): boolean => {
-            return !this.isError(record);
-          },
-        },
-        {
-          type: 'icon',
-          text: 'graph',
-          icon: 'spoke',
-          tooltip: 'Graph',
-          click: (record: Dataset): void => {
-            this.graph(record);
-          },
-          iif: (record: Dataset): boolean => {
-            return !this.isError(record);
-          },
-        },
-        {
-          type: 'icon',
-          text: 'combined',
-          icon: 'vertical_split',
-          tooltip: 'Combined',
-          click: (record: Dataset): void => {
-            this.combined(record);
-          },
-          iif: (record: Dataset): boolean => {
-            return !this.isError(record);
-          },
-        },
-        {
-          type: 'icon',
-          text: 'delete',
-          icon: 'delete',
-          tooltip: 'Delete',
-          color: 'warn',
-          click: (record: Dataset): void => {
-            this.delete(record);
-          },
-          iif: (record: Dataset): boolean => {
-            return this.allowEdit(record) && !this.isParsing(record);
-          },
+          icon: 'more_vert',
+          tooltip: 'More actions',
+          children: [
+            {
+              text: 'View',
+              icon: 'visibility',
+              class: 'menu-item-primary',
+              click: (record: Dataset): void => {
+                this.edit(record, true);
+              },
+              iif: (record: Dataset): boolean => {
+                return !this.allowEdit(record);
+              },
+            },
+            {
+              text: 'Edit',
+              icon: 'edit',
+              class: 'menu-item-primary',
+              click: (record: Dataset): void => {
+                this.edit(record);
+              },
+              iif: (record: Dataset): boolean => {
+                return this.allowEdit(record) && !this.isError(record);
+              },
+            },
+            {
+              text: 'Browse',
+              icon: 'web',
+              class: 'menu-item-primary',
+              click: (record: Dataset): void => {
+                this.browse(record);
+              },
+              iif: (record: Dataset): boolean => {
+                return !this.isError(record);
+              },
+            },
+            {
+              text: 'Graph',
+              icon: 'spoke',
+              class: 'menu-item-primary',
+              click: (record: Dataset): void => {
+                this.graph(record);
+              },
+              iif: (record: Dataset): boolean => {
+                return !this.isError(record);
+              },
+            },
+            {
+              text: 'Combined',
+              icon: 'vertical_split',
+              class: 'menu-item-primary',
+              click: (record: Dataset): void => {
+                this.combined(record);
+              },
+              iif: (record: Dataset): boolean => {
+                return !this.isError(record);
+              },
+            },
+            {
+              text: 'Map',
+              icon: 'map',
+              class: 'menu-item-primary',
+              click: (record: Dataset): void => {
+                this.map(record);
+              },
+              iif: (record: Dataset): boolean => {
+                return !this.isError(record);
+              },
+            },
+            {
+              text: 'Delete',
+              icon: 'delete',
+              class: 'menu-item-warn',
+              click: (record: Dataset): void => {
+                this.delete(record);
+              },
+              iif: (record: Dataset): boolean => {
+                return this.allowEdit(record) && !this.isParsing(record);
+              },
+            },
+          ],
         },
       ], sortable: false
     },
@@ -208,6 +219,10 @@ export class DatasetsComponent extends BaseGridComponent {
 
   combined(dataset: Dataset): void {
     this.router.navigate(['browser'], {queryParams: {layout: 'combined', dataset: dataset.id}});
+  }
+
+  map(dataset: Dataset): void {
+    this.router.navigate(['map'], {queryParams: {dataset: dataset.id}});
   }
 
 }
