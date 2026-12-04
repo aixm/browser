@@ -47,8 +47,8 @@ export class MapComponent implements OnInit {
   ngOnInit(): void {
     // MAP
     this.map = L.map('map', {
-      center: [50.9, 4.3],
-      zoom: 7,
+      center: [48, 14],
+      zoom: 6,
       zoomControl: false,
       preferCanvas: true
     });

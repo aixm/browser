@@ -8,11 +8,14 @@
 .datasets-panel {
   //width: 16.25em;
   max-height: 60vh;
-  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   padding: 0;
 }
 
 .panel-header {
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -21,6 +24,19 @@
 
 .panel-title {
   font-weight: 500;
+}
+
+.search-field {
+  flex: 0 0 auto;
+  display: block;
+  width: calc(100% - 1.5em);
+  margin: 0.2em 0.7em;
+}
+
+.datasets-content {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
 }
 
 .dataset-row {

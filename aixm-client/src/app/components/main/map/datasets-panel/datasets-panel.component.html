@@ -10,11 +10,19 @@
         <mat-icon>close</mat-icon>
       </button>
     </div>
-    <mat-card-content>
-      @for (dataset of datasets; track dataset.id) {
+    <mat-form-field class="search-field" appearance="outline" subscriptSizing="dynamic">
+      <mat-icon matPrefix>search</mat-icon>
+      <input matInput placeholder="Search datasets" [(ngModel)]="searchTerm">
+    </mat-form-field>
+    <mat-card-content class="datasets-content">
+      @for (dataset of filteredDatasets; track dataset.id) {
         <div class="dataset-row">
           <mat-checkbox [checked]="dataset.checked" (change)="onToggle(dataset, $event)">
-            {{ dataset.name }}
+            @if (highlight(dataset.name); as h) {
+              {{ h.pre }}<mark>{{ h.match }}</mark>{{ h.post }}
+            } @else {
+              {{ dataset.name }}
+            }
           </mat-checkbox>
         </div>
       }
