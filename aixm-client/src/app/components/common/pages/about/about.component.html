@@ -1,26 +1,21 @@
 <div class="page-container">
     <div class="page-title">About {{ getTitle() }}</div>
     <div class="page-subtitle"></div>
-    <div style="height:calc(100vh - 7.5em); overflow-y: auto">
-        <div style="margin-top: 1em">
-            <div style="margin-top: 0.5em">See detailed information here:
-                <a href="https://ext.eurocontrol.int/aixm_confluence/pages/viewpage.action?pageId=151388575" target="_blank">
-                    AIXM - Graph Viewer
-                </a>
-            </div>
-            <div style="margin-top: 0.5em">Contributing project:
+    <div class="about-scroll">
+        <div class="about-intro">
+            <div class="about-link-row">Contributing project:
                 <a href="https://github.com/aixm/browser" target="_blank">
                     aixm/browser on Github
                 </a>
             </div>
-            <div style="margin-top: 2em">
+            <div class="about-license">
                 <p>Copyright (c) 2023, EUROCONTROL</p>
 
                 <p>Contributions:</p>
                 <ul>
-                    <li>current version - Sergiy VLASOV, UkSATSE (on secondment to EUROCONTROL)</li>
-                    <li>initial proof of concept - Alex NTAVELOS (see AIXM-GRAPH)</li>
-                    <li>project initiator - Eduard POROSNICU, EUROCONTROL</li>
+                    <li>Ongoing development and maintenance – Sergiy VLASOV, UkSATSE</li>
+                    <li>Initial proof of concept - Alex NTAVELOS (AIXM-GRAPH)</li>
+                    <li>Project initiator - Eduard POROSNICU, EUROCONTROL</li>
                 </ul>
 
                 <p>Redistribution and use in source and binary forms, with or without
@@ -52,59 +47,21 @@
 
             </div>
         </div>
-        <div style="margin-top: 2em">
+        <div class="about-changelog">
             <div class="page-title">History of changes:</div>
-          <mat-expansion-panel>
-            <mat-expansion-panel-header>
-              <mat-panel-title>v1.0.9</mat-panel-title>
-              <mat-panel-description>27.09.2026</mat-panel-description>
-            </mat-expansion-panel-header>
-            <li>Add user's display name.</li>
-            <li>Update Nginx proxy to v1.30.5.</li>
-            <li>Update frontend and backend libraries (Angular v22, Laravel v13).</li>
-            <li>Upgrade frontend Node to v24.15.0.</li>
-            <li>Upgrade backend PHP to v8.5.</li>
-          </mat-expansion-panel>
-
-            <mat-expansion-panel>
+            @for (entry of changelog; track entry.version) {
+              <mat-expansion-panel>
                 <mat-expansion-panel-header>
-                    <mat-panel-title>v1.0.8</mat-panel-title>
-                    <mat-panel-description>17.06.2025</mat-panel-description>
+                  <mat-panel-title>{{ entry.version }}</mat-panel-title>
+                  <mat-panel-description>{{ entry.date }}</mat-panel-description>
                 </mat-expansion-panel-header>
-                <li>Update frontend libraries (Angular v20).</li>
-                <li>Resolve security vulnerability in backend libraries.</li>
-                <li>Upgrade frontend Node to v22.16.0.</li>
-            </mat-expansion-panel>
-            <mat-expansion-panel>
-                <mat-expansion-panel-header>
-                    <mat-panel-title>v1.0.7</mat-panel-title>
-                    <mat-panel-description>09.03.2025</mat-panel-description>
-                </mat-expansion-panel-header>
-                <li>Update Nginx proxy to v1.27.4.</li>
-                <li>Update frontend and backend libraries (Angular v19.2, Laravel v12).</li>
-                <li>Upgrade frontend Node to v22.14.0.</li>
-            </mat-expansion-panel>
-            <mat-expansion-panel>
-                <mat-expansion-panel-header>
-                    <mat-panel-title>v1.0.6</mat-panel-title>
-                    <mat-panel-description>14.11.2024</mat-panel-description>
-                </mat-expansion-panel-header>
-                <li>AIXM Event extension was added. Now additional features and objects from Event extension are parsed and visualized.</li>
-                <li>Links for combined layouts were added to dataset grid.</li>
-                <li>Update frontend libraries (Angular v18.2.13).</li>
-                <li>Resolve security vulnerability in backend libraries.</li>
-                <li>Several fixes and improvements.</li>
-            </mat-expansion-panel>
-            <mat-expansion-panel>
-                <mat-expansion-panel-header>
-                    <mat-panel-title>v1.0.5</mat-panel-title>
-                    <mat-panel-description>22.10.2024</mat-panel-description>
-                </mat-expansion-panel-header>
-                <li>Update Nginx proxy to v1.26.2.</li>
-                <li>Update frontend and backend libraries (Angular v18.2.8, Laravel v11).</li>
-                <li>Upgrade frontend Node to v22.8.0.</li>
-                <li>Upgrade backend PHP to v8.2.</li>
-            </mat-expansion-panel>
+                <ul>
+                  @for (item of entry.items; track item) {
+                    <li>{{ item }}</li>
+                  }
+                </ul>
+              </mat-expansion-panel>
+            }
         </div>
     </div>
 </div>

@@ -1,0 +1,55 @@
+// fills the map container exactly, same approach as datasets-panel/layers-tree
+:host {
+  position: absolute;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.properties-panel {
+  position: absolute;
+  bottom: 0.625em;
+  left: 0.625em;
+  width: 18.75em;
+  max-width: 50%;
+  max-height: 50%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+  pointer-events: auto;
+}
+
+.panel-header {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.25em 0.25em 0 1em;
+}
+
+.panel-title {
+  font-weight: 500;
+}
+
+.properties-content {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.property-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 0.25em 0;
+}
+
+.property-label {
+  color: var(--mat-card-subtitle-text-color);
+}
+
+.no-details {
+  color: var(--mat-card-subtitle-text-color);
+  font-style: italic;
+}

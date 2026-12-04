@@ -33,7 +33,7 @@ REGISTRY_PASSWORD ?=
 .DEFAULT_GOAL := help
 
 .PHONY: help create create-no-cache create-php start start-dev stop up \
-down dump-autoload install update login push pull build
+down dump-autoload install update seed login push pull build
 
 --------------------: ## --------------------K
 
@@ -125,6 +125,9 @@ install: ## Install aixm Application
 
 update: dump-autoload ## Update aixm Application
 	@$(docker_bin) exec -i -t $(CONTAINER_NAME1) php artisan aixm:update
+
+seed: ## Seed the database (all seeders, or one with SEEDER=ClassName)
+	@$(docker_bin) exec -i -t $(CONTAINER_NAME1) php artisan db:seed $(if $(SEEDER),--class=$(SEEDER),)
 
 backup-db: ## Backup DB
 	@$(docker_bin)  exec -i -t  $(CONTAINER_NAME3) pg_dump -U aixm -Fc -b -v aixm -f "/tmp/data/aixm.backup"

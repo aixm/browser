@@ -47,5 +47,15 @@ return [
                 ]
             ],
         ],
+        'reparse' => [
+            'description' => 'Re-parse existing dataset(s) (e.g. to backfill geometry after a parser upgrade)',
+            'info' => [
+                'done' => 'Re-parse is completed',
+            ],
+            'error' => [
+                'dataset_not_exists' => 'Dataset does not exist',
+                'no_datasets' => 'No datasets found to re-parse',
+            ],
+        ],
     ],
 ];

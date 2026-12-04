@@ -46,6 +46,19 @@ export class BackendApiService {
   }
 
   /**
+   * Like getData(), but skips the snake_case -> camelCase conversion. Use this for
+   * payloads whose keys are data (e.g. AIXM codelist values, feature type names) rather
+   * than field names - toCamel() would otherwise mangle a key like "FIR_P" into "FIRP".
+   */
+  getDataRaw(apiPath: string): Observable<ApiResponse> {
+    const url: string = `${this.getBackendUrlValue()}/${apiPath}`;
+    return this.httpClient.get<ApiResponse>(url)
+        .pipe(
+            catchError(this.handleError<ApiResponse>('getDataRaw'))
+        );
+  }
+
+  /**
    *
    * @param apiPath
    * @param item

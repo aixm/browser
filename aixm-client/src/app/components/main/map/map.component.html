@@ -1,1 +1,33 @@
-<div id="map"></div>
+<div class="map-container">
+  <div class="pg-bar">
+    @if (loading) {
+      <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+    }
+  </div>
+  <div id="map"></div>
+  <app-datasets-panel
+      [initialDatasetId]="datasetId"
+      (datasetToggled)="onDatasetToggled($event)">
+  </app-datasets-panel>
+  <app-layers-tree
+      [nodes]="layersTreeNodes"
+      (layerToggled)="onLayerToggled($event)">
+  </app-layers-tree>
+  <app-feature-properties-panel
+      [selection]="inspectedFeature"
+      (closed)="inspectedFeature = null">
+  </app-feature-properties-panel>
+
+  <!-- disambiguation menu: shown only when a click hits more than one overlapping feature -->
+  <div class="context-menu-anchor"
+      [style.left.px]="menuPosition.x"
+      [style.top.px]="menuPosition.y"
+      [matMenuTriggerFor]="featurePickerMenu"
+      #featurePickerTrigger="matMenuTrigger">
+  </div>
+  <mat-menu #featurePickerMenu="matMenu" class="compact-menu">
+    @for (hit of pendingHits; track $index) {
+      <button mat-menu-item (click)="resolvePendingHit(hit)">{{ featureLabel(hit) }}</button>
+    }
+  </mat-menu>
+</div>

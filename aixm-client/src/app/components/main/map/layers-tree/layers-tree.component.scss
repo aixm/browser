@@ -1,0 +1,92 @@
+// fills the map container exactly, so the panel's max-height/max-width below
+// can be expressed relative to the map's own size rather than the viewport
+:host {
+  position: absolute;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.toggle-button {
+  position: absolute;
+  top: 0.7em;
+  right: 0.7em;
+  pointer-events: auto;
+}
+
+.layers-panel {
+  position: absolute;
+  top: 0.7em;
+  right: 0.7em;
+  min-width: 20em;
+  max-height: 98%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+  pointer-events: auto;
+}
+
+.panel-header {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.2em 0.2em 0 1em;
+}
+
+.panel-title {
+  font-weight: 500;
+}
+
+.search-field {
+  flex: 0 0 auto;
+  display: block;
+  width: calc(100% - 1.5em);
+  margin: 0.2em 0.7em;
+}
+
+.tree-content {
+  // no flex-grow: size to actual content (so the panel shrinks with fewer results), only
+  // shrink if content would otherwise exceed .layers-panel's max-height
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  // Material's --mat-tree-node-min-height token only reaches <mat-tree-node> (leaves here),
+  // not <mat-nested-tree-node> (branches) - set explicitly below on both row classes instead
+  // so branch and leaf rows end up the same, predictable height regardless of that token.
+  --mat-tree-node-min-height: 2em;
+}
+
+.hidden-children {
+  display: none;
+}
+
+// a plain wrapper div doesn't inherit the flex/alignment Material's own node styles give
+// <mat-tree-node>/<mat-nested-tree-node> directly - restore it, needed here only because this
+// row's content had to be split from the recursive children container below it
+.branch-row {
+  display: flex;
+  align-items: center;
+  max-height: 2em;
+}
+
+// indent leaves under their parent by padding the actual DOM container every sub-item renders
+// inside (matTreeNodeOutlet's wrapper), rather than each leaf's own host element - NestedTreeControl
+// has no reliable automatic level/padding mechanism the way a flat tree does.
+.children-group {
+  padding-left: 5em;
+}
+
+// leaves (<mat-tree-node>, written directly in this component's own template, so targetable
+// without ::ng-deep) - the --mat-tree-node-min-height token above still applies as a min-height
+// (that property name is fixed by Material's own compiled CSS), so cap it the same as branch-row.
+mat-tree-node {
+  max-height: 2em;
+}
+
+.node-count {
+  color: var(--mat-card-subtitle-text-color);
+  margin-left: 0.3em;
+  font-size: 0.85em;
+}

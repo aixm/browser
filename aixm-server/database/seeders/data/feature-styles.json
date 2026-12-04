@@ -1,0 +1,2128 @@
+{
+  "Airspace": {
+    "featureType": "Airspace",
+    "label": "<div class=\"label\">{{type}} · {{designator}}</div>",
+    "tooltip": {
+      "title": "{{name}}",
+      "rows": [
+        {
+          "label": "Designator",
+          "property": "designator"
+        },
+        {
+          "label": "Type",
+          "property": "type"
+        },
+        {
+          "label": "Class",
+          "property": "class"
+        },
+        {
+          "label": "Local type",
+          "property": "localType"
+        },
+        {
+          "label": "Upper",
+          "property": "upperLimit",
+          "format": "limit",
+          "referenceProperty": "upperLimitReference"
+        },
+        {
+          "label": "Lower",
+          "property": "lowerLimit",
+          "format": "limit",
+          "referenceProperty": "lowerLimitReference"
+        }
+      ]
+    },
+    "defaultStyle": {
+      "fill": {
+        "color": "#0078FF",
+        "opacity": 0.1
+      },
+      "stroke": {
+        "color": "#0078FF",
+        "opacity": 0.8,
+        "width": 1.5
+      }
+    },
+    "propertyStyles": {
+      "type": {
+        "FIR": {
+          "stroke": {
+            "color": "#646464",
+            "opacity": 0.7,
+            "width": 1
+          }
+        },
+        "FIR_P": {
+          "stroke": {
+            "color": "#787878",
+            "opacity": 0.6,
+            "width": 1
+          }
+        },
+        "UIR": {
+          "stroke": {
+            "color": "#8C8C8C",
+            "opacity": 0.5,
+            "width": 1
+          }
+        },
+        "UIR_P": {
+          "stroke": {
+            "color": "#9A9A9A",
+            "opacity": 0.5,
+            "width": 1
+          }
+        },
+        "NO_FIR": {
+          "stroke": {
+            "color": "#B4B4B4",
+            "opacity": 0.5,
+            "width": 1
+          }
+        },
+        "UTA": {
+          "fill": {
+            "color": "#0078DC",
+            "opacity": 0.1
+          },
+          "stroke": {
+            "color": "#0078DC",
+            "opacity": 0.7,
+            "width": 1
+          }
+        },
+        "UTA_P": {
+          "fill": {
+            "color": "#0082E6",
+            "opacity": 0.1
+          },
+          "stroke": {
+            "color": "#0082E6",
+            "opacity": 0.7,
+            "width": 1
+          }
+        },
+        "CTA": {
+          "fill": {
+            "color": "#0064C8",
+            "opacity": 0.1
+          },
+          "stroke": {
+            "color": "#0064C8",
+            "opacity": 1,
+            "width": 1.5
+          }
+        },
+        "CTA_P": {
+          "fill": {
+            "color": "#003CA0",
+            "opacity": 0.1
+          },
+          "stroke": {
+            "color": "#003CA0",
+            "opacity": 0.8,
+            "width": 1.5
+          }
+        },
+        "TMA": {
+          "fill": {
+            "color": "#0050B4",
+            "opacity": 0.1
+          },
+          "stroke": {
+            "color": "#0050B4",
+            "opacity": 1,
+            "width": 1.5
+          }
+        },
+        "TMA_P": {
+          "fill": {
+            "color": "#0046A0",
+            "opacity": 0.1
+          },
+          "stroke": {
+            "color": "#0046A0",
+            "opacity": 0.8,
+            "width": 1.5
+          }
+        },
+        "CTR": {
+          "fill": {
+            "color": "#00B4C8",
+            "opacity": 0.1
+          },
+          "stroke": {
+            "color": "#00B4C8",
+            "opacity": 1,
+            "width": 2
+          }
+        },
+        "CTR_P": {
+          "fill": {
+            "color": "#00A0B4",
+            "opacity": 0.1
+          },
+          "stroke": {
+            "color": "#00A0B4",
+            "opacity": 0.8,
+            "width": 2
+          }
+        },
+        "OCA": {
+          "fill": {
+            "color": "#003C6E",
+            "opacity": 0.1
+          },
+          "stroke": {
+            "color": "#003C6E",
+            "opacity": 0.7,
+            "width": 1.5
+          }
+        },
+        "OCA_P": {
+          "fill": {
+            "color": "#00325A",
+            "opacity": 0.1
+          },
+          "stroke": {
+            "color": "#00325A",
+            "opacity": 0.7,
+            "width": 1.5
+          }
+        },
+        "OTA": {
+          "fill": {
+            "color": "#00507D",
+            "opacity": 0.1
+          },
+          "stroke": {
+            "color": "#00507D",
+            "opacity": 0.7,
+            "width": 1.5
+          }
+        },
+        "ATZ": {
+          "fill": {
+            "color": "#8200C8",
+            "opacity": 0.1
+          },
+          "stroke": {
+            "color": "#8200C8",
+            "opacity": 0.8,
+            "width": 2
+          }
+        },
+        "ATZ_P": {
+          "fill": {
+            "color": "#7300B4",
+            "opacity": 0.1
+          },
+          "stroke": {
+            "color": "#7300B4",
+            "opacity": 0.8,
+            "width": 2
+          }
+        },
+        "HTZ": {
+          "fill": {
+            "color": "#00C850",
+            "opacity": 0.1
+          },
+          "stroke": {
+            "color": "#00C850",
+            "opacity": 0.8,
+            "width": 2
+          }
+        },
+        "AWY": {
+          "fill": {
+            "color": "#00C8C8",
+            "opacity": 0.1
+          },
+          "stroke": {
+            "color": "#00C8C8",
+            "opacity": 0.8,
+            "width": 1.5
+          }
+        },
+        "CLASS": {
+          "fill": {
+            "color": "#969696",
+            "opacity": 0.1
+          },
+          "stroke": {
+            "color": "#969696",
+            "opacity": 0.8,
+            "width": 1.5
+          }
+        },
+        "SECTOR": {
+          "fill": {
+            "color": "#E6E6E6",
+            "opacity": 0.1
+          },
+          "stroke": {
+            "color": "#B4B4B4",
+            "opacity": 0.5,
+            "width": 0.5
+          }
+        },
+        "SECTOR_C": {
+          "fill": {
+            "color": "#D2D2D2",
+            "opacity": 0.1
+          },
+          "stroke": {
+            "color": "#A0A0A0",
+            "opacity": 0.5,
+            "width": 0.5
+          }
+        },
+        "R": {
+          "fill": {
+            "color": "#DC5000",
+            "opacity": 0.1
+          },
+          "stroke": {
+            "color": "#DC5000",
+            "opacity": 1,
+            "width": 2
+          },
+          "hatch": "borderSlash"
+        },
+        "D": {
+          "fill": {
+            "color": "#FF2800",
+            "opacity": 0.1
+          },
+          "stroke": {
+            "color": "#FF2800",
+            "opacity": 1,
+            "width": 2
+          },
+          "hatch": "borderSlash"
+        },
+        "D_OTHER": {
+          "fill": {
+            "color": "#FF4600",
+            "opacity": 0.1
+          },
+          "stroke": {
+            "color": "#FF4600",
+            "opacity": 1,
+            "width": 2
+          },
+          "hatch": "borderSlash"
+        },
+        "P": {
+          "fill": {
+            "color": "#B40000",
+            "opacity": 0.1
+          },
+          "stroke": {
+            "color": "#B40000",
+            "opacity": 1,
+            "width": 2
+          },
+          "hatch": "borderSlash"
+        },
+        "W": {
+          "fill": {
+            "color": "#F0B400",
+            "opacity": 0.1
+          },
+          "stroke": {
+            "color": "#C88C00",
+            "opacity": 1,
+            "width": 1.5
+          }
+        },
+        "A": {
+          "fill": {
+            "color": "#FFC800",
+            "opacity": 0.1
+          },
+          "stroke": {
+            "color": "#FFAA00",
+            "opacity": 0.8,
+            "width": 1.5
+          }
+        },
+        "ADIZ": {
+          "fill": {
+            "color": "#DC7800",
+            "opacity": 0.1
+          },
+          "stroke": {
+            "color": "#B46400",
+            "opacity": 0.8,
+            "width": 1.5
+          }
+        },
+        "ADV": {
+          "fill": {
+            "color": "#FFB400",
+            "opacity": 0.1
+          },
+          "stroke": {
+            "color": "#DC9600",
+            "opacity": 0.8,
+            "width": 1.5
+          }
+        },
+        "UADV": {
+          "fill": {
+            "color": "#FFA000",
+            "opacity": 0.1
+          },
+          "stroke": {
+            "color": "#DC8200",
+            "opacity": 0.8,
+            "width": 1.5
+          }
+        },
+        "TRA": {
+          "fill": {
+            "color": "#FF8200",
+            "opacity": 0.1
+          },
+          "stroke": {
+            "color": "#C86400",
+            "opacity": 0.8,
+            "width": 1.5
+          }
+        },
+        "TSA": {
+          "fill": {
+            "color": "#FF8200",
+            "opacity": 0.1
+          },
+          "stroke": {
+            "color": "#C86400",
+            "opacity": 0.8,
+            "width": 1.5
+          }
+        },
+        "CBA": {
+          "fill": {
+            "color": "#C864DC",
+            "opacity": 0.1
+          },
+          "stroke": {
+            "color": "#A050B4",
+            "opacity": 0.8,
+            "width": 1.5
+          }
+        },
+        "RCA": {
+          "fill": {
+            "color": "#B450C8",
+            "opacity": 0.1
+          },
+          "stroke": {
+            "color": "#963CA0",
+            "opacity": 0.8,
+            "width": 1.5
+          }
+        },
+        "MTR": {
+          "fill": {
+            "color": "#DC50DC",
+            "opacity": 0.1
+          },
+          "stroke": {
+            "color": "#B43CB4",
+            "opacity": 0.8,
+            "width": 1.5
+          }
+        },
+        "RAS": {
+          "fill": {
+            "color": "#A078C8",
+            "opacity": 0.1
+          },
+          "stroke": {
+            "color": "#8264B4",
+            "opacity": 0.8,
+            "width": 1.5
+          }
+        },
+        "PROTECT": {
+          "fill": {
+            "color": "#C878F0",
+            "opacity": 0.1
+          },
+          "stroke": {
+            "color": "#A064DC",
+            "opacity": 0.8,
+            "width": 1.5
+          }
+        },
+        "NAS": {
+          "stroke": {
+            "color": "#A0A0A0",
+            "opacity": 0.6,
+            "width": 1
+          }
+        },
+        "NAS_P": {
+          "stroke": {
+            "color": "#BEBEBE",
+            "opacity": 0.6,
+            "width": 1
+          }
+        },
+        "POLITICAL": {
+          "stroke": {
+            "color": "#8C8C8C",
+            "opacity": 0.6,
+            "width": 1
+          }
+        },
+        "AMA": {
+          "fill": {
+            "color": "#C8C800",
+            "opacity": 0.1
+          },
+          "stroke": {
+            "color": "#B4B400",
+            "opacity": 0.7,
+            "width": 1
+          }
+        },
+        "ASR": {
+          "fill": {
+            "color": "#00B4B4",
+            "opacity": 0.1
+          },
+          "stroke": {
+            "color": "#00A0A0",
+            "opacity": 0.7,
+            "width": 1
+          }
+        },
+        "PART": {
+          "fill": {
+            "color": "#D2D2D2",
+            "opacity": 0.1
+          },
+          "stroke": {
+            "color": "#BEBEBE",
+            "opacity": 0.6,
+            "width": 1
+          }
+        },
+        "OTHER": {
+          "fill": {
+            "color": "#BEBEBE",
+            "opacity": 0.1
+          },
+          "stroke": {
+            "color": "#A0A0A0",
+            "opacity": 0.6,
+            "width": 1
+          }
+        },
+        "OTHER:MOA": {
+          "fill": {
+            "color": "#90003C",
+            "opacity": 0.1
+          },
+          "stroke": {
+            "color": "#800020",
+            "width": 1
+          }
+        }
+      }
+    }
+  },
+  "GeoBorder": {
+    "featureType": "GeoBorder",
+    "label": "<div class=\"label\">{{name}}</div>",
+    "tooltip": {
+      "title": "{{name}}",
+      "rows": [
+        {
+          "label": "Name",
+          "property": "name"
+        },
+        {
+          "label": "Type",
+          "property": "type"
+        }
+      ]
+    },
+    "defaultStyle": {
+      "stroke": {
+        "color": "#3C3C3C",
+        "opacity": 0.8,
+        "width": 1.5
+      }
+    }
+  },
+  "ObstacleArea": {
+    "featureType": "ObstacleArea",
+    "label": "<div class=\"label\">{{name}}</div>",
+    "tooltip": {
+      "title": "{{name}}",
+      "rows": [
+        {
+          "label": "Designator",
+          "property": "designator"
+        },
+        {
+          "label": "Type",
+          "property": "type"
+        },
+        {
+          "label": "Width",
+          "property": "width",
+          "format": "measure"
+        }
+      ]
+    },
+    "defaultStyle": {
+      "fill": {
+        "color": "#FF6400",
+        "opacity": 0.1
+      },
+      "stroke": {
+        "color": "#C84600",
+        "opacity": 0.8,
+        "width": 1.5
+      }
+    }
+  },
+  "AirportHeliport": {
+    "featureType": "AirportHeliport",
+    "label": "<div class=\"label\">{{designator}}</div>",
+    "tooltip": {
+      "title": "{{name}}",
+      "rows": [
+        {
+          "label": "Name",
+          "property": "name"
+        },
+        {
+          "label": "ICAO",
+          "property": "designator"
+        },
+        {
+          "label": "IATA",
+          "property": "iataDesignator"
+        },
+        {
+          "label": "Type",
+          "property": "type"
+        },
+        {
+          "label": "Served city",
+          "property": "servedCity"
+        }
+      ]
+    },
+    "defaultIcon": "AHP",
+    "propertyIcons": {
+      "type": {
+        "AD": "AHP",
+        "HP": "AHC"
+      }
+    },
+    "clustering": false,
+    "iconStyle": {
+      "fill": {
+        "color": "#2B2A29"
+      },
+      "stroke": {
+        "color": "#2B2A29"
+      }
+    },
+    "geometryStyle": {
+      "fill": {
+        "color": "#00A03C",
+        "opacity": 0.1
+      },
+      "stroke": {
+        "color": "#008C32",
+        "opacity": 0.7,
+        "width": 2
+      }
+    },
+    "defaultStyle": {}
+  },
+  "TouchDownLiftOff": {
+    "featureType": "TouchDownLiftOff",
+    "label": "<div class=\"label\">{{designator}}</div>",
+    "tooltip": {
+      "title": "{{designator}}",
+      "rows": [
+        {
+          "label": "Type",
+          "property": "type"
+        },
+        {
+          "label": "Width",
+          "property": "width",
+          "format": "measure"
+        },
+        {
+          "label": "Length",
+          "property": "length",
+          "format": "measure"
+        }
+      ]
+    },
+    "defaultIcon": "AHT",
+    "clustering": false,
+    "defaultStyle": {
+      "fill": {
+        "color": "#50DC00",
+        "opacity": 0.3
+      },
+      "stroke": {
+        "color": "#3CB400",
+        "opacity": 1,
+        "width": 2
+      }
+    }
+  },
+  "AirportHotSpot": {
+    "featureType": "AirportHotSpot",
+    "label": "<div class=\"label\">{{designator}}</div>",
+    "tooltip": {
+      "title": "{{designator}}",
+      "rows": [
+        {
+          "label": "Type",
+          "property": "type"
+        },
+        {
+          "label": "Reason",
+          "property": "hotSpotReason"
+        }
+      ]
+    },
+    "defaultStyle": {
+      "fill": {
+        "color": "#FF0000",
+        "opacity": 0.3
+      },
+      "stroke": {
+        "color": "#C80000",
+        "opacity": 1,
+        "width": 2
+      }
+    }
+  },
+  "RunwayElement": {
+    "featureType": "RunwayElement",
+    "label": "<div class=\"label\">{{designator}}</div>",
+    "tooltip": {
+      "title": "{{designator}}",
+      "rows": [
+        {
+          "label": "Width",
+          "property": "width",
+          "format": "measure"
+        },
+        {
+          "label": "Type",
+          "property": "type"
+        }
+      ]
+    },
+    "defaultStyle": {
+      "fill": {
+        "color": "#323232",
+        "opacity": 0.9
+      },
+      "stroke": {
+        "color": "#1E1E1E",
+        "opacity": 1,
+        "width": 1
+      }
+    }
+  },
+  "RunwayProtectArea": {
+    "featureType": "RunwayProtectArea",
+    "label": "<div class=\"label\">{{designator}}</div>",
+    "tooltip": {
+      "title": "{{designator}}",
+      "rows": [
+        {
+          "label": "Type",
+          "property": "type"
+        },
+        {
+          "label": "Width",
+          "property": "width",
+          "format": "measure"
+        }
+      ]
+    },
+    "defaultStyle": {
+      "fill": {
+        "color": "#FF8C00",
+        "opacity": 0.3
+      },
+      "stroke": {
+        "color": "#C86E00",
+        "opacity": 1,
+        "width": 1.5
+      }
+    }
+  },
+  "RunwayMarking": {
+    "featureType": "RunwayMarking",
+    "tooltip": {
+      "title": "{{designator}}",
+      "rows": [
+        {
+          "label": "Type",
+          "property": "type"
+        }
+      ]
+    },
+    "defaultStyle": {
+      "fill": {
+        "color": "#FFFFFF",
+        "opacity": 0.7
+      },
+      "stroke": {
+        "color": "#DCDCDC",
+        "opacity": 1,
+        "width": 1
+      }
+    }
+  },
+  "TaxiwayElement": {
+    "featureType": "TaxiwayElement",
+    "label": "<div class=\"label\">{{designator}}</div>",
+    "tooltip": {
+      "title": "{{designator}}",
+      "rows": [
+        {
+          "label": "Width",
+          "property": "width",
+          "format": "measure"
+        }
+      ]
+    },
+    "defaultStyle": {
+      "fill": {
+        "color": "#5A5A5A",
+        "opacity": 0.9
+      },
+      "stroke": {
+        "color": "#3C3C3C",
+        "opacity": 1,
+        "width": 1
+      }
+    }
+  },
+  "TaxiwayMarking": {
+    "featureType": "TaxiwayMarking",
+    "tooltip": {
+      "title": "{{designator}}",
+      "rows": [
+        {
+          "label": "Type",
+          "property": "type"
+        }
+      ]
+    },
+    "defaultStyle": {
+      "fill": {
+        "color": "#FFDC00",
+        "opacity": 0.8
+      },
+      "stroke": {
+        "color": "#C8AA00",
+        "opacity": 1,
+        "width": 1
+      }
+    }
+  },
+  "TaxiHoldingPositionMarking": {
+    "featureType": "TaxiHoldingPositionMarking",
+    "tooltip": {
+      "title": "{{designator}}",
+      "rows": [
+        {
+          "label": "Type",
+          "property": "type"
+        }
+      ]
+    },
+    "defaultStyle": {
+      "fill": {
+        "color": "#FFDC00",
+        "opacity": 0.8
+      },
+      "stroke": {
+        "color": "#C8AA00",
+        "opacity": 1,
+        "width": 1
+      }
+    }
+  },
+  "ApronElement": {
+    "featureType": "ApronElement",
+    "label": "<div class=\"label\">{{designator}}</div>",
+    "tooltip": {
+      "title": "{{name}}",
+      "rows": [
+        {
+          "label": "Designator",
+          "property": "designator"
+        },
+        {
+          "label": "Name",
+          "property": "name"
+        }
+      ]
+    },
+    "defaultStyle": {
+      "fill": {
+        "color": "#A09B91",
+        "opacity": 0.8
+      },
+      "stroke": {
+        "color": "#787369",
+        "opacity": 1,
+        "width": 1
+      }
+    }
+  },
+  "ApronMarking": {
+    "featureType": "ApronMarking",
+    "tooltip": {
+      "title": "{{designator}}",
+      "rows": [
+        {
+          "label": "Type",
+          "property": "type"
+        }
+      ]
+    },
+    "defaultStyle": {
+      "fill": {
+        "color": "#FFFFFF",
+        "opacity": 0.7
+      },
+      "stroke": {
+        "color": "#C8C8C8",
+        "opacity": 1,
+        "width": 1
+      }
+    }
+  },
+  "GuidanceLine": {
+    "featureType": "GuidanceLine",
+    "label": "<div class=\"label\">{{designator}}</div>",
+    "tooltip": {
+      "title": "{{designator}}",
+      "rows": [
+        {
+          "label": "Type",
+          "property": "type"
+        }
+      ]
+    },
+    "defaultStyle": {
+      "stroke": {
+        "color": "#FFD200",
+        "opacity": 0.9,
+        "width": 2
+      }
+    }
+  },
+  "GuidanceLineMarking": {
+    "featureType": "GuidanceLineMarking",
+    "tooltip": {
+      "title": "{{designator}}",
+      "rows": [
+        {
+          "label": "Type",
+          "property": "type"
+        }
+      ]
+    },
+    "defaultStyle": {
+      "stroke": {
+        "color": "#FFFFB4",
+        "opacity": 0.9,
+        "width": 1
+      }
+    }
+  },
+  "RouteSegment": {
+    "featureType": "RouteSegment",
+    "label": "<div class=\"label\">{{designator}}</div>",
+    "tooltip": {
+      "title": "{{designator}}",
+      "rows": [
+        {
+          "label": "Type",
+          "property": "type"
+        },
+        {
+          "label": "Upper",
+          "property": "upperLimit",
+          "format": "limit",
+          "referenceProperty": "upperLimitReference"
+        },
+        {
+          "label": "Lower",
+          "property": "lowerLimit",
+          "format": "limit",
+          "referenceProperty": "lowerLimitReference"
+        }
+      ]
+    },
+    "defaultStyle": {
+      "stroke": {
+        "color": "#0064C8",
+        "opacity": 0.7,
+        "width": 2.5
+      }
+    }
+  },
+  "VerticalStructure": {
+    "featureType": "VerticalStructure",
+    "label": "<div class=\"label\">{{elevation}}{{?verticalExtent: ({{verticalExtent}})}}</div>",
+    "tooltip": {
+      "title": "{{name}}",
+      "rows": [
+        {
+          "label": "Type",
+          "property": "type"
+        },
+        {
+          "label": "Height AGL",
+          "property": "verticalExtent",
+          "format": "measure"
+        },
+        {
+          "label": "Elevation",
+          "property": "elevation",
+          "format": "measure"
+        },
+        {
+          "label": "Lighted",
+          "property": "lighted",
+          "format": "yesno"
+        }
+      ]
+    },
+    "defaultIcon": "VST",
+    "propertyIcons": {
+      "lighted": {
+        "YES": "VSL"
+      }
+    },
+    "clustering": true,
+    "defaultStyle": {
+      "fill": {
+        "color": "#D7B56D",
+        "opacity": 0.2
+      },
+      "stroke": {
+        "color": "#D19563",
+        "opacity": 0.8,
+        "width": 1.5
+      }
+    },
+    "propertyStyles": {
+      "elevation": {
+        "0": {
+          "fill": {
+            "color": "#1a9850",
+            "opacity": 0.2
+          },
+          "stroke": {
+            "color": "#1a9850",
+            "opacity": 1,
+            "width": 1.5
+          }
+        },
+        "50": {
+          "fill": {
+            "color": "#2fa856",
+            "opacity": 0.2
+          },
+          "stroke": {
+            "color": "#2fa856",
+            "opacity": 0.8,
+            "width": 1.5
+          }
+        },
+        "100": {
+          "fill": {
+            "color": "#45b75c",
+            "opacity": 0.2
+          },
+          "stroke": {
+            "color": "#45b75c",
+            "opacity": 0.8,
+            "width": 1.5
+          }
+        },
+        "150": {
+          "fill": {
+            "color": "#5bc663",
+            "opacity": 0.2
+          },
+          "stroke": {
+            "color": "#5bc663",
+            "opacity": 0.8,
+            "width": 1.5
+          }
+        },
+        "200": {
+          "fill": {
+            "color": "#71d569",
+            "opacity": 0.2
+          },
+          "stroke": {
+            "color": "#71d569",
+            "opacity": 0.8,
+            "width": 1.5
+          }
+        },
+        "250": {
+          "fill": {
+            "color": "#87e470",
+            "opacity": 0.2
+          },
+          "stroke": {
+            "color": "#87e470",
+            "opacity": 0.8,
+            "width": 1.5
+          }
+        },
+        "300": {
+          "fill": {
+            "color": "#9df376",
+            "opacity": 0.2
+          },
+          "stroke": {
+            "color": "#9df376",
+            "opacity": 0.8,
+            "width": 1.5
+          }
+        },
+        "350": {
+          "fill": {
+            "color": "#aef67d",
+            "opacity": 0.2
+          },
+          "stroke": {
+            "color": "#aef67d",
+            "opacity": 0.8,
+            "width": 1.5
+          }
+        },
+        "400": {
+          "fill": {
+            "color": "#bff883",
+            "opacity": 0.2
+          },
+          "stroke": {
+            "color": "#bff883",
+            "opacity": 0.8,
+            "width": 1.5
+          }
+        },
+        "450": {
+          "fill": {
+            "color": "#d0fb8a",
+            "opacity": 0.2
+          },
+          "stroke": {
+            "color": "#d0fb8A",
+            "opacity": 0.8,
+            "width": 1.5
+          }
+        },
+        "500": {
+          "fill": {
+            "color": "#e1fe90",
+            "opacity": 0.2
+          },
+          "stroke": {
+            "color": "#e1fe90",
+            "opacity": 0.8,
+            "width": 1.5
+          }
+        },
+        "550": {
+          "fill": {
+            "color": "#edfe9b",
+            "opacity": 0.2
+          },
+          "stroke": {
+            "color": "#edfe9b",
+            "opacity": 0.8,
+            "width": 1.5
+          }
+        },
+        "600": {
+          "fill": {
+            "color": "#f9fea6",
+            "opacity": 0.2
+          },
+          "stroke": {
+            "color": "#f9fea6",
+            "opacity": 0.8,
+            "width": 1.5
+          }
+        },
+        "650": {
+          "fill": {
+            "color": "#fffeb1",
+            "opacity": 0.2
+          },
+          "stroke": {
+            "color": "#fffeb1",
+            "opacity": 0.8,
+            "width": 1.5
+          }
+        },
+        "700": {
+          "fill": {
+            "color": "#fffebc",
+            "opacity": 0.2
+          },
+          "stroke": {
+            "color": "#fffebc",
+            "opacity": 0.8,
+            "width": 1.5
+          }
+        },
+        "750": {
+          "fill": {
+            "color": "#fffec7",
+            "opacity": 0.2
+          },
+          "stroke": {
+            "color": "#fffec7",
+            "opacity": 0.8,
+            "width": 1.5
+          }
+        },
+        "800": {
+          "fill": {
+            "color": "#fffed2",
+            "opacity": 0.2
+          },
+          "stroke": {
+            "color": "#fffed2",
+            "opacity": 0.8,
+            "width": 1.5
+          }
+        },
+        "850": {
+          "fill": {
+            "color": "#ffffdd",
+            "opacity": 0.2
+          },
+          "stroke": {
+            "color": "#ffffdd",
+            "opacity": 0.8,
+            "width": 1.5
+          }
+        },
+        "900": {
+          "fill": {
+            "color": "#ffffe8",
+            "opacity": 0.2
+          },
+          "stroke": {
+            "color": "#ffffe8",
+            "opacity": 0.8,
+            "width": 1.5
+          }
+        },
+        "950": {
+          "fill": {
+            "color": "#fffff3",
+            "opacity": 0.2
+          },
+          "stroke": {
+            "color": "#fffff3",
+            "opacity": 0.8,
+            "width": 1.5
+          }
+        },
+        "1000": {
+          "fill": {
+            "color": "#ffffbf",
+            "opacity": 0.2
+          },
+          "stroke": {
+            "color": "#ffffbf",
+            "opacity": 0.8,
+            "width": 1.5
+          }
+        },
+        "1500": {
+          "fill": {
+            "color": "#fee08b",
+            "opacity": 0.2
+          },
+          "stroke": {
+            "color": "#fee08b",
+            "opacity": 0.8,
+            "width": 1.5
+          }
+        },
+        "2000": {
+          "fill": {
+            "color": "#fdae61",
+            "opacity": 0.2
+          },
+          "stroke": {
+            "color": "#fdae61",
+            "opacity": 0.8,
+            "width": 1.5
+          }
+        },
+        "3000": {
+          "fill": {
+            "color": "#f46d43",
+            "opacity": 0.2
+          },
+          "stroke": {
+            "color": "#f46d43",
+            "opacity": 0.8,
+            "width": 1.5
+          }
+        },
+        "5000": {
+          "fill": {
+            "color": "#d73027",
+            "opacity": 0.2
+          },
+          "stroke": {
+            "color": "#d73027",
+            "opacity": 0.8,
+            "width": 1.5
+          }
+        },
+        "7500": {
+          "fill": {
+            "color": "#a50026",
+            "opacity": 0.2
+          },
+          "stroke": {
+            "color": "#a50026",
+            "opacity": 0.8,
+            "width": 1.5
+          }
+        },
+        "10000": {
+          "fill": {
+            "color": "#67001f",
+            "opacity": 0.2
+          },
+          "stroke": {
+            "color": "#67001f",
+            "opacity": 0.8,
+            "width": 1.5
+          }
+        }
+      }
+    }
+  },
+  "DeicingArea": {
+    "featureType": "DeicingArea",
+    "label": "<div class=\"label\">{{designator}}</div>",
+    "tooltip": {
+      "title": "{{designator}}",
+      "rows": [
+        {
+          "label": "Type",
+          "property": "type"
+        }
+      ]
+    },
+    "defaultStyle": {
+      "fill": {
+        "color": "#00B4DC",
+        "opacity": 0.2
+      },
+      "stroke": {
+        "color": "#0096BE",
+        "opacity": 0.8,
+        "width": 1.5
+      }
+    }
+  },
+  "WorkArea": {
+    "featureType": "WorkArea",
+    "label": "<div class=\"label\">{{designator}}</div>",
+    "tooltip": {
+      "title": "{{designator}}",
+      "rows": [
+        {
+          "label": "Type",
+          "property": "type"
+        }
+      ]
+    },
+    "defaultStyle": {
+      "fill": {
+        "color": "#F0C800",
+        "opacity": 0.3
+      },
+      "stroke": {
+        "color": "#BE9600",
+        "opacity": 0.8,
+        "width": 1.5
+      }
+    }
+  },
+  "Road": {
+    "featureType": "Road",
+    "tooltip": {
+      "title": "{{name}}",
+      "rows": [
+        {
+          "label": "Designator",
+          "property": "designator"
+        },
+        {
+          "label": "Type",
+          "property": "type"
+        }
+      ]
+    },
+    "defaultStyle": {
+      "fill": {
+        "color": "#A06E3C",
+        "opacity": 0.3
+      },
+      "stroke": {
+        "color": "#825528",
+        "opacity": 0.8,
+        "width": 1
+      }
+    }
+  },
+  "TACAN": {
+    "featureType": "TACAN",
+    "label": "<div class=\"label\">{{designator}}</div>",
+    "tooltip": {
+      "title": "{{name}}",
+      "rows": [
+        {
+          "label": "Designator",
+          "property": "designator"
+        },
+        {
+          "label": "Channel",
+          "property": "channel"
+        }
+      ]
+    },
+    "defaultIcon": "TCN",
+    "clustering": true,
+    "defaultStyle": {}
+  },
+  "Localizer": {
+    "featureType": "Localizer",
+    "label": "<div class=\"label\">{{designator}}</div>",
+    "tooltip": {
+      "title": "{{name}}",
+      "rows": [
+        {
+          "label": "Designator",
+          "property": "designator"
+        },
+        {
+          "label": "Type",
+          "property": "type"
+        },
+        {
+          "label": "Frequency",
+          "property": "frequency",
+          "format": "measure"
+        }
+      ]
+    },
+    "defaultIcon": "point",
+    "clustering": false,
+    "defaultStyle": {}
+  },
+  "Glidepath": {
+    "featureType": "Glidepath",
+    "label": "<div class=\"label\">{{designator}}</div>",
+    "tooltip": {
+      "title": "{{name}}",
+      "rows": [
+        {
+          "label": "Designator",
+          "property": "designator"
+        },
+        {
+          "label": "Type",
+          "property": "type"
+        },
+        {
+          "label": "Frequency",
+          "property": "frequency",
+          "format": "measure"
+        }
+      ]
+    },
+    "defaultIcon": "point",
+    "clustering": false,
+    "defaultStyle": {}
+  },
+  "ApproachLightingSystem": {
+    "featureType": "ApproachLightingSystem",
+    "label": "<div class=\"label\">{{designator}}</div>",
+    "tooltip": {
+      "title": "{{designator}}",
+      "rows": [
+        {
+          "label": "Type",
+          "property": "type"
+        }
+      ]
+    },
+    "defaultIcon": "point",
+    "clustering": false,
+    "defaultStyle": {
+      "fill": {
+        "color": "#FFFFFF"
+      },
+      "stroke": {
+        "color": "#2B2A29",
+        "width": 1.5
+      }
+    }
+  },
+  "RunwayDirectionLightSystem": {
+    "featureType": "RunwayDirectionLightSystem",
+    "label": "<div class=\"label\">{{designator}}</div>",
+    "tooltip": {
+      "title": "{{designator}}",
+      "rows": [
+        {
+          "label": "Type",
+          "property": "type"
+        }
+      ]
+    },
+    "defaultIcon": "point",
+    "clustering": false,
+    "defaultStyle": {
+      "fill": {
+        "color": "#FFFFFF"
+      },
+      "stroke": {
+        "color": "#2B2A29",
+        "width": 1.5
+      }
+    }
+  },
+  "TaxiwayLightSystem": {
+    "featureType": "TaxiwayLightSystem",
+    "label": "<div class=\"label\">{{designator}}</div>",
+    "tooltip": {
+      "title": "{{designator}}",
+      "rows": [
+        {
+          "label": "Type",
+          "property": "type"
+        }
+      ]
+    },
+    "defaultIcon": "point",
+    "clustering": false,
+    "defaultStyle": {
+      "fill": {
+        "color": "#FFFF00"
+      },
+      "stroke": {
+        "color": "#2B2A29",
+        "width": 1.5
+      }
+    }
+  },
+  "TaxiHoldingPositionLightSystem": {
+    "featureType": "TaxiHoldingPositionLightSystem",
+    "label": "<div class=\"label\">{{designator}}</div>",
+    "tooltip": {
+      "title": "{{designator}}",
+      "rows": [
+        {
+          "label": "Type",
+          "property": "type"
+        }
+      ]
+    },
+    "defaultIcon": "point",
+    "clustering": false,
+    "defaultStyle": {
+      "fill": {
+        "color": "#FF0000"
+      },
+      "stroke": {
+        "color": "#FFFFFF",
+        "width": 1.5
+      }
+    }
+  },
+  "GuidanceLineLightSystem": {
+    "featureType": "GuidanceLineLightSystem",
+    "label": "<div class=\"label\">{{designator}}</div>",
+    "tooltip": {
+      "title": "{{designator}}",
+      "rows": [
+        {
+          "label": "Type",
+          "property": "type"
+        }
+      ]
+    },
+    "defaultIcon": "point",
+    "clustering": false,
+    "defaultStyle": {
+      "fill": {
+        "color": "#00FF00"
+      },
+      "stroke": {
+        "color": "#FFFFFF",
+        "width": 1.5
+      }
+    }
+  },
+  "Navaid": {
+    "featureType": "Navaid",
+    "label": "<div class=\"label\">{{designator}}</div>",
+    "tooltip": {
+      "title": "{{name}}",
+      "rows": [
+        {
+          "label": "Designator",
+          "property": "designator"
+        },
+        {
+          "label": "Type",
+          "property": "type"
+        },
+        {
+          "label": "Frequency",
+          "property": "frequency",
+          "format": "measure"
+        },
+        {
+          "label": "Channel",
+          "property": "channel"
+        }
+      ]
+    },
+    "defaultIcon": "NAV",
+    "propertyIcons": {
+      "type": {
+        "VOR": "VOR",
+        "DME": "DME",
+        "NDB": "NDB",
+        "TACAN": "TCN",
+        "MKR": "MBC",
+        "VORTAC": "TCN",
+        "VOR_DME": "NAV",
+        "NDB_DME": "NAV",
+        "ILS": "NAV",
+        "ILS_DME": "NAV",
+        "MLS": "NAV",
+        "MLS_DME": "NAV",
+        "TLS": "NAV"
+      }
+    },
+    "clustering": true,
+    "defaultStyle": {}
+  },
+  "DesignatedPoint": {
+    "featureType": "DesignatedPoint",
+    "label": "<div class=\"label\">{{designator}}</div>",
+    "tooltip": {
+      "title": "{{name}}",
+      "rows": [
+        {
+          "label": "Designator",
+          "property": "designator"
+        },
+        {
+          "label": "Type",
+          "property": "type"
+        }
+      ]
+    },
+    "defaultIcon": "DPN",
+    "propertyIcons": {
+      "type": {
+        "ICAO": "WPT"
+      }
+    },
+    "clustering": true,
+    "defaultStyle": {}
+  },
+  "VOR": {
+    "featureType": "VOR",
+    "label": "<div class=\"label\">{{designator}}</div>",
+    "tooltip": {
+      "title": "{{name}}",
+      "rows": [
+        {
+          "label": "Designator",
+          "property": "designator"
+        },
+        {
+          "label": "Frequency",
+          "property": "frequency",
+          "format": "measure"
+        }
+      ]
+    },
+    "defaultIcon": "VOR",
+    "clustering": true,
+    "defaultStyle": {}
+  },
+  "DME": {
+    "featureType": "DME",
+    "label": "<div class=\"label\">{{designator}}</div>",
+    "tooltip": {
+      "title": "{{name}}",
+      "rows": [
+        {
+          "label": "Designator",
+          "property": "designator"
+        },
+        {
+          "label": "Channel",
+          "property": "channel"
+        }
+      ]
+    },
+    "defaultIcon": "DME",
+    "clustering": true,
+    "defaultStyle": {}
+  },
+  "NDB": {
+    "featureType": "NDB",
+    "label": "<div class=\"label\">{{designator}}</div>",
+    "tooltip": {
+      "title": "{{name}}",
+      "rows": [
+        {
+          "label": "Designator",
+          "property": "designator"
+        },
+        {
+          "label": "Frequency",
+          "property": "frequency",
+          "format": "measure"
+        }
+      ]
+    },
+    "defaultIcon": "NDB",
+    "clustering": true,
+    "defaultStyle": {}
+  },
+  "MarkerBeacon": {
+    "featureType": "MarkerBeacon",
+    "label": "<div class=\"label\">{{name}}</div>",
+    "tooltip": {
+      "title": "{{name}}",
+      "rows": [
+        {
+          "label": "Type",
+          "property": "type"
+        },
+        {
+          "label": "Emission",
+          "property": "emissionClass"
+        }
+      ]
+    },
+    "defaultIcon": "MBC",
+    "clustering": true,
+    "defaultStyle": {}
+  },
+  "ChangeOverPoint": {
+    "featureType": "ChangeOverPoint",
+    "label": "<div class=\"label\">{{designator}}</div>",
+    "tooltip": {
+      "title": "{{designator}}",
+      "rows": [
+        {
+          "label": "Designator",
+          "property": "designator"
+        }
+      ]
+    },
+    "defaultIcon": "DPN",
+    "clustering": true,
+    "defaultStyle": {}
+  },
+  "RunwayCentrelinePoint": {
+    "featureType": "RunwayCentrelinePoint",
+    "tooltip": {
+      "title": "{{designator}}",
+      "rows": [
+        {
+          "label": "Type",
+          "property": "type"
+        }
+      ]
+    },
+    "defaultIcon": "RCP",
+    "clustering": false,
+    "defaultStyle": {}
+  },
+  "TaxiHoldingPosition": {
+    "featureType": "TaxiHoldingPosition",
+    "label": "<div class=\"label\">{{designator}}</div>",
+    "tooltip": {
+      "title": "{{designator}}",
+      "rows": [
+        {
+          "label": "Type",
+          "property": "type"
+        }
+      ]
+    },
+    "defaultIcon": "point",
+    "clustering": false,
+    "defaultStyle": {}
+  },
+  "AircraftStand": {
+    "featureType": "AircraftStand",
+    "label": "<div class=\"label\">{{designator}}</div>",
+    "tooltip": {
+      "title": "{{designator}}",
+      "rows": [
+        {
+          "label": "Type",
+          "property": "type"
+        }
+      ]
+    },
+    "defaultIcon": "AST",
+    "clustering": false,
+    "defaultStyle": {}
+  },
+  "AeronauticalGroundLight": {
+    "featureType": "AeronauticalGroundLight",
+    "label": "<div class=\"label\">{{name}}</div>",
+    "tooltip": {
+      "title": "{{name}}",
+      "rows": [
+        {
+          "label": "Type",
+          "property": "type"
+        },
+        {
+          "label": "Colour",
+          "property": "colour"
+        }
+      ]
+    },
+    "defaultIcon": "point",
+    "clustering": true,
+    "defaultStyle": {
+      "fill": {
+        "color": "#FFFFFF"
+      },
+      "stroke": {
+        "color": "#2B2A29",
+        "width": 1.5
+      }
+    }
+  },
+  "GroundLightSystem": {
+    "featureType": "GroundLightSystem",
+    "label": "<div class=\"label\">{{name}}</div>",
+    "tooltip": {
+      "title": "{{name}}",
+      "rows": [
+        {
+          "label": "Type",
+          "property": "type"
+        },
+        {
+          "label": "Colour",
+          "property": "colour"
+        }
+      ]
+    },
+    "defaultIcon": "point",
+    "clustering": true,
+    "defaultStyle": {
+      "fill": {
+        "color": "#FFFFFF"
+      },
+      "stroke": {
+        "color": "#2B2A29",
+        "width": 1.5
+      }
+    }
+  },
+  "LightElement": {
+    "featureType": "LightElement",
+    "label": "<div class=\"label\">{{name}}</div>",
+    "tooltip": {
+      "title": "{{name}}",
+      "rows": [
+        {
+          "label": "Type",
+          "property": "type"
+        },
+        {
+          "label": "Colour",
+          "property": "colour"
+        }
+      ]
+    },
+    "defaultIcon": "point",
+    "clustering": true,
+    "defaultStyle": {
+      "fill": {
+        "color": "#FFFFFF"
+      },
+      "stroke": {
+        "color": "#2B2A29",
+        "width": 1.5
+      }
+    }
+  },
+  "MarkingBuoy": {
+    "featureType": "MarkingBuoy",
+    "label": "<div class=\"label\">{{name}}</div>",
+    "tooltip": {
+      "title": "{{name}}",
+      "rows": [
+        {
+          "label": "Type",
+          "property": "type"
+        },
+        {
+          "label": "Colour",
+          "property": "colour"
+        }
+      ]
+    },
+    "defaultIcon": "point",
+    "clustering": true,
+    "defaultStyle": {
+      "fill": {
+        "color": "#FFFFFF"
+      },
+      "stroke": {
+        "color": "#2B2A29",
+        "width": 1.5
+      }
+    }
+  },
+  "MarkingElement": {
+    "featureType": "MarkingElement",
+    "label": "<div class=\"label\">{{name}}</div>",
+    "tooltip": {
+      "title": "{{name}}",
+      "rows": [
+        {
+          "label": "Type",
+          "property": "type"
+        },
+        {
+          "label": "Colour",
+          "property": "colour"
+        }
+      ]
+    },
+    "defaultIcon": "point",
+    "clustering": true,
+    "defaultStyle": {
+      "fill": {
+        "color": "#FFFFFF"
+      },
+      "stroke": {
+        "color": "#2B2A29",
+        "width": 1.5
+      }
+    }
+  },
+  "VerticalStructurePart": {
+    "featureType": "VerticalStructurePart",
+    "label": "<div class=\"label\">{{name}}</div>",
+    "tooltip": {
+      "title": "{{name}}",
+      "rows": [
+        {
+          "label": "Type",
+          "property": "type"
+        },
+        {
+          "label": "Colour",
+          "property": "colour"
+        },
+        {
+          "label": "Elevation",
+          "property": "elevation",
+          "format": "measure"
+        }
+      ]
+    },
+    "defaultIcon": "point",
+    "clustering": true,
+    "defaultStyle": {
+      "fill": {
+        "color": "#FFFFFF"
+      },
+      "stroke": {
+        "color": "#2B2A29",
+        "width": 1.5
+      }
+    }
+  },
+  "Event": {
+    "featureType": "Event",
+    "label": "<div class=\"label\">{{name}}</div>",
+    "tooltip": {
+      "title": "Event: {{name}}",
+      "rows": [
+        {
+          "label": "Scenario",
+          "property": "scenario"
+        },
+        {
+          "label": "Encoding",
+          "property": "encoding"
+        },
+        {
+          "label": "Status",
+          "property": "_temporalStatus"
+        }
+      ]
+    },
+    "propertyStyles": {
+      "_temporalStatus": {
+        "active": {
+          "fill": {
+            "color": "#fa8c16",
+            "opacity": 0.3
+          },
+          "stroke": {
+            "color": "#fa8c16",
+            "width": 3
+          }
+        },
+        "upcoming": {
+          "fill": {
+            "color": "#1677ff",
+            "opacity": 0.3
+          },
+          "stroke": {
+            "color": "#1677ff",
+            "width": 2
+          }
+        },
+        "past": {
+          "fill": {
+            "color": "#8c8c8c",
+            "opacity": 0.2
+          },
+          "stroke": {
+            "color": "#8c8c8c",
+            "width": 1
+          }
+        }
+      },
+      "scenario": {
+        "closure": {
+          "fill": {
+            "color": "#ff4d4f",
+            "opacity": 0.3
+          },
+          "stroke": {
+            "color": "#ff4d4f",
+            "width": 3
+          }
+        },
+        "construction": {
+          "fill": {
+            "color": "#fadb14",
+            "opacity": 0.3
+          },
+          "stroke": {
+            "color": "#fadb14",
+            "width": 3
+          }
+        },
+        "restriction": {
+          "fill": {
+            "color": "#e66800",
+            "opacity": 0.3
+          },
+          "stroke": {
+            "color": "#e66800",
+            "width": 3
+          }
+        }
+      }
+    },
+    "propertyIcons": {
+      "_temporalStatus": {
+        "active": "event-active",
+        "upcoming": "event-upcoming",
+        "past": "event-past"
+      }
+    },
+    "defaultIcon": "event-active",
+    "defaultStyle": {
+      "fill": {
+        "color": "#fa8c16",
+        "opacity": 0.3
+      },
+      "stroke": {
+        "color": "#fa8c16",
+        "width": 3
+      }
+    }
+  },
+  "Default": {
+    "featureType": "Default",
+    "label": "<div class=\"label\">{{designator}}</div>",
+    "tooltip": {
+      "title": "{{name}}",
+      "rows": [
+        {
+          "label": "Designator",
+          "property": "designator"
+        },
+        {
+          "label": "Type",
+          "property": "type"
+        }
+      ]
+    },
+    "defaultStyle": {
+      "fill": {
+        "color": "#0078FF",
+        "opacity": 0.1
+      },
+      "stroke": {
+        "color": "#0078FF",
+        "opacity": 1,
+        "width": 1.5
+      }
+    }
+  }
+}

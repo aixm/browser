@@ -3,6 +3,7 @@
 namespace App\Models\Aixm;
 
 use App\Models\AixmGraphModel;
+use Clickbar\Magellan\Data\Geometries\Geometry;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Log;
@@ -16,6 +17,13 @@ class DatasetFeature extends AixmGraphModel
     // protected $appends = ['reference_to_features_count', 'reference_by_features_count', 'reference_to_features',
     // 'reference_by_features'];
     protected $appends = ['reference_to_features', 'reference_by_features'];
+
+    protected function casts(): array
+    {
+        return [
+            'geometry' => Geometry::class,
+        ];
+    }
 
     ##################################################################################
     # Relations

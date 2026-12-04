@@ -5,6 +5,13 @@
   <title>AIXM Browser</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Cloudflare's "Managed Transforms" overrides our proxy's Referrer-Policy response header
+       (strict-origin-when-cross-origin) down to same-origin, which sends no referer at all on
+       cross-origin requests - including the OpenStreetMap tile images, which then reject the
+       request ("No referer sent. Access denied."). A meta tag is part of the document body, not
+       a response header, so Cloudflare's header rewriting doesn't touch it, and the browser
+       honors it for subsequent requests like those tile loads regardless of what header was sent. -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="icon" href="assets/favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">

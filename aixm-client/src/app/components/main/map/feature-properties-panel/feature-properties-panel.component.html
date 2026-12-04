@@ -1,0 +1,21 @@
+@if (selection) {
+  <mat-card class="properties-panel">
+    <div class="panel-header">
+      <span class="panel-title">{{ title }}</span>
+      <button mat-icon-button (click)="onClose()" aria-label="Close">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+    <mat-card-content class="properties-content">
+      @if (rows.length === 0) {
+        <div class="no-details">No details configured for "{{ selection.featureType }}".</div>
+      }
+      @for (row of rows; track row.label) {
+        <div class="property-row">
+          <span class="property-label">{{ row.label }}</span>
+          <span class="property-value">{{ row.value }}</span>
+        </div>
+      }
+    </mat-card-content>
+  </mat-card>
+}

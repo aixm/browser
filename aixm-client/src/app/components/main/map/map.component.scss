@@ -1,3 +1,23 @@
+.map-container {
+  position: relative;
+  height: calc(100% - 4.0em);
+}
+
 #map {
-  height: calc(100% - 5.5em);
+  height: 100%;
+}
+
+.pg-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1001;
+}
+
+// invisible point anchor, repositioned to the right-click location before opening the menu
+.context-menu-anchor {
+  position: absolute;
+  width: 0;
+  height: 0;
 }

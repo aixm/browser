@@ -5,6 +5,7 @@
 @forward  "themes";
 
 html, body { height: 100%; }
+
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
 
 .page-container {
@@ -68,6 +69,18 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
 
 .mtx-grid-toolbar {
   padding: 0.7em 0.7em 0.7em 0em!important;
+}
+
+// compact variant for the map's feature-disambiguation menu - set via <mat-menu class="compact-menu">,
+// which Angular Material forwards as panelClass onto the (CDK-overlay-rendered, outside any
+// component's own view) menu panel, so this has to be global rather than component-scoped.
+// min-height has no override token in Material's menu styles (it's a literal 48px), so it's
+// overridden directly here; padding/font-size do have tokens, used via those instead.
+.compact-menu .mat-mdc-menu-item {
+  min-height: 2em;
+  --mat-menu-item-leading-spacing: 0.75em;
+  --mat-menu-item-trailing-spacing: 0.75em;
+  --mat-menu-item-label-text-size: 0.85em;
 }
 
 

@@ -17,5 +17,7 @@ class DatabaseSeeder extends Seeder
         $this->call( PropertySeeder::class);
         $this->call( EventExtensionSeeder::class);
         $this->call( DatasetSeeder::class);
+        $this->call( FeatureStyleSeeder::class);
+        $this->call( IconTemplateSeeder::class);
     }
 }

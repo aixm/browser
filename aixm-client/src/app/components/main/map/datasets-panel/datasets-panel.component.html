@@ -1,0 +1,23 @@
+@if (!expanded) {
+  <button mat-mini-fab color="primary" class="toggle-button" (click)="expanded = true" aria-label="Show datasets">
+    <mat-icon>storage</mat-icon>
+  </button>
+} @else {
+  <mat-card class="datasets-panel">
+    <div class="panel-header">
+      <span class="panel-title">Datasets</span>
+      <button mat-icon-button (click)="expanded = false" aria-label="Hide datasets">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+    <mat-card-content>
+      @for (dataset of datasets; track dataset.id) {
+        <div class="dataset-row">
+          <mat-checkbox [checked]="dataset.checked" (change)="onToggle(dataset, $event)">
+            {{ dataset.name }}
+          </mat-checkbox>
+        </div>
+      }
+    </mat-card-content>
+  </mat-card>
+}

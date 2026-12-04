@@ -3,11 +3,19 @@
 namespace App\Models\Aixm;
 
 use App\Models\AixmGraphModel;
+use Clickbar\Magellan\Data\Geometries\Geometry;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class DatasetFeatureProperty extends AixmGraphModel
 {
+    protected function casts(): array
+    {
+        return [
+            'geometry' => Geometry::class,
+        ];
+    }
+
     ##################################################################################
     # Relations
     ##################################################################################

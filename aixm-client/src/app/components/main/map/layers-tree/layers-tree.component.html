@@ -1,0 +1,52 @@
+@if (!expanded) {
+  <button mat-mini-fab color="primary" class="toggle-button" (click)="expanded = true" aria-label="Show layers">
+    <mat-icon>layers</mat-icon>
+  </button>
+} @else {
+  <mat-card class="layers-panel">
+    <div class="panel-header">
+      <span class="panel-title">Layers</span>
+      <button mat-icon-button (click)="expanded = false" aria-label="Hide layers">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+    <mat-form-field class="search-field" appearance="outline" subscriptSizing="dynamic">
+      <mat-icon matPrefix>search</mat-icon>
+      <input matInput placeholder="Search layers" [(ngModel)]="searchTerm" (ngModelChange)="onSearchChange()">
+    </mat-form-field>
+    <mat-card-content class="tree-content">
+      <mat-tree [dataSource]="dataSource" [treeControl]="treeControl">
+        <!-- sub-type leaf -->
+        <mat-tree-node *matTreeNodeDef="let node" [hidden]="!childMatchesSearch(node)">
+          <mat-checkbox [checked]="node.checked" (change)="onToggle(node, $event)">
+            @if (highlight(node.label); as h) {
+              {{ h.pre }}<mark>{{ h.match }}</mark>{{ h.post }}
+            } @else {
+              {{ node.label }}
+            }
+            <span class="node-count">({{ node.count }})</span>
+          </mat-checkbox>
+        </mat-tree-node>
+        <!-- feature-type branch -->
+        <mat-nested-tree-node *matTreeNodeDef="let node; when: hasChild" [hidden]="!nodeMatchesSearch(node)">
+          <div class="branch-row">
+            <button mat-icon-button matTreeNodeToggle [attr.aria-label]="'Toggle ' + node.label">
+              <mat-icon>{{ treeControl.isExpanded(node) ? 'expand_more' : 'chevron_right' }}</mat-icon>
+            </button>
+            <mat-checkbox [checked]="node.checked" [indeterminate]="node.indeterminate" (change)="onToggle(node, $event)">
+              @if (highlight(node.label); as h) {
+                {{ h.pre }}<mark>{{ h.match }}</mark>{{ h.post }}
+              } @else {
+                {{ node.label }}
+              }
+              <span class="node-count">({{ node.count }})</span>
+            </mat-checkbox>
+          </div>
+          <div class="children-group" [class.hidden-children]="!treeControl.isExpanded(node)" role="group">
+            <ng-container matTreeNodeOutlet></ng-container>
+          </div>
+        </mat-nested-tree-node>
+      </mat-tree>
+    </mat-card-content>
+  </mat-card>
+}

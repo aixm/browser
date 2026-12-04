@@ -26,7 +26,6 @@ export class IconService {
 
     const resolver: IconResolver = (name: string) => domSanitizer.bypassSecurityTrustResourceUrl(`assets/images/icons/AIXM/${name}/${name}.svg`);
     matIconRegistry.addSvgIconResolver(resolver);
-
   }
 
   public initIcons(): void {
