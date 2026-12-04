@@ -18,6 +18,7 @@
       [columnMenuHeaderText]="columnMenuHeaderText"
       [showColumnMenuFooter]="true"
       [columnMenuFooterTemplate]="menuFooter"
+      (columnChange)="onColumnChange($event)"
       [pageOnFront]="false"
       (page)="handlePageEvent($event)"
       [length]="pageEvent.length"
@@ -25,6 +26,10 @@
       [showFirstLastButtons]="true"
       [pageSizeOptions]= "pageSizeOptions"
       [pageIndex]="pageEvent.pageIndex"
+      [sortOnFront]="false"
+      [sortActive]="sort.active"
+      [sortDirection]="sort.direction"
+      (sortChange)="handleSortChange($event)"
       [loading]="loading">
     </mtx-grid>
     <ng-template #toolbarTpl>

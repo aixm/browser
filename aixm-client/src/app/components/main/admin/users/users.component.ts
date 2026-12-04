@@ -28,6 +28,7 @@ export class UsersComponent extends BaseGridComponent {
   private matDialog = inject(MatDialog);
 
   url: string = 'users';
+  override gridName = 'users';
   users: User[] = [];
   roles: Role[]  = this.authService.roles;
   override defaultColumns: MtxGridColumn[] = [

@@ -15,7 +15,7 @@ class FeatureController extends Controller
      */
     public function index(Request $request)
     {
-        $features = Feature::search();
+        $features = Feature::search()->sort();
         if ($request->page) {
             $features = $features->paginate();
         } else {

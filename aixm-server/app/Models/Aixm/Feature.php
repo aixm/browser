@@ -10,6 +10,16 @@ class Feature extends AixmGraphModel
 {
     public $searchable = ['name', 'type', 'abbreviation', 'prefix', 'namespace', 'description'];
 
+    public $sortable = [
+        'name' => 'name',
+        'type' => 'type',
+        'abbreviation' => 'abbreviation',
+        'order' => 'order',
+        'prefix' => 'prefix',
+        'namespace' => 'namespace',
+        'description' => 'description',
+    ];
+
     ##################################################################################
     # Relations
     ##################################################################################

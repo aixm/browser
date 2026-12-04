@@ -21,7 +21,7 @@ class DatasetController extends Controller
      */
     public function index()
     {
-        $datasets = Dataset::byUser()->search()->paginate();
+        $datasets = Dataset::byUser()->search()->sort()->paginate();
         return $this->successResponse(DatasetResource::collection($datasets));
     }
 

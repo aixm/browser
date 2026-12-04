@@ -31,6 +31,7 @@ export class DatasetsComponent extends BaseGridComponent {
   private router = inject(Router);
 
   url: string = 'aixm/datasets';
+  override gridName = 'datasets';
   datasets: Dataset[] = [];
 
   override defaultColumns: MtxGridColumn[] = [

@@ -32,6 +32,7 @@ export class FeaturesComponent extends BaseGridComponent {
   private matDialog = inject(MatDialog);
 
   url: string = 'aixm/features';
+  override gridName = 'features';
   features: Feature[] = [];
   override defaultColumns: MtxGridColumn[] = [
     { header: 'Name', field: 'name', sortable: true },

@@ -21,6 +21,31 @@ use SimpleXMLElement;
 class Dataset extends AixmGraphModel
 {
     public $searchable = ['name', 'filename', 'description'];
+
+    public $sortable = [
+        'name' => 'name',
+        'filename' => 'filename',
+        'description' => 'description',
+        'datasetFeaturesCount' => 'dataset_features_count',
+        // sorting by a related model's column needs a join - guard the select so it stays
+        // qualified (datasets.*) rather than widening into the joined table's own columns
+        'user' => static function (Builder $query, string $direction) {
+            if (is_null($query->getQuery()->columns)) {
+                $query->select('datasets.*');
+            }
+            $query->leftJoin('users', 'users.id', '=', 'datasets.user_id')
+                ->orderByRaw('COALESCE(users.display_name, users.email) ' . $direction);
+        },
+        'datasetStatus' => static function (Builder $query, string $direction) {
+            if (is_null($query->getQuery()->columns)) {
+                $query->select('datasets.*');
+            }
+            $query->leftJoin('dataset_statuses', static function ($join) {
+                $join->on('dataset_statuses.dataset_id', '=', 'datasets.id')
+                    ->whereRaw('dataset_statuses.id = (select max(ds2.id) from dataset_statuses ds2 where ds2.dataset_id = datasets.id)');
+            })->orderBy('dataset_statuses.status', $direction);
+        },
+    ];
     protected $withCount = ['dataset_features'];
     public static $XmlFilesFolder = 'datasets';
     public static $FeatureParentTagName = 'hasMember';
