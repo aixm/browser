@@ -28,6 +28,14 @@ export class AboutComponent {
 
   readonly changelog: ChangelogEntry[] = [
     {
+      version: 'v1.0.11',
+      date: '05.12.2026',
+      items: [
+        'Move sorting and pagination to the backend.',
+        'Save data grids settings.',
+      ],
+    },
+    {
       version: 'v1.0.10',
       date: '04.12.2026',
       items: [
