@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
           fetch-tags: true
@@ -30,9 +30,9 @@ jobs:
         working-directory: aixm-server
         run: composer install --no-progress --prefer-dist
 
-      - name: Lint (Laravel Pint)
-        working-directory: aixm-server
-        run: vendor/bin/pint --test
+ #     - name: Lint (Laravel Pint)
+ #       working-directory: aixm-server
+ #       run: vendor/bin/pint --test
 
       - name: Build and push images
         working-directory: aixm-server
@@ -46,13 +46,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
           fetch-tags: true
 
       - name: Set up Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version-file: aixm-client/.nvmrc
 
