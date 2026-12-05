@@ -1,4 +1,5 @@
 ARG NODE_VERSION=24.15.0
+ARG NGINX_VERSION=1.28.0
 
 FROM node:${NODE_VERSION}-alpine AS build
 
@@ -7,8 +8,6 @@ COPY package*.json ./
 RUN npm ci
 COPY . .
 RUN npm run build
-
-ARG NGINX_VERSION=1.28.0
 
 FROM nginx:${NGINX_VERSION}-alpine
 
