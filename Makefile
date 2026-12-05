@@ -21,7 +21,7 @@ CONTAINER_NAME1 := aixm-server
 
 .DEFAULT_GOAL := help
 
-.PHONY: help pull up start migrate down ps logs
+.PHONY: help release build pull up start migrate down ps logs
 
 --------------------: ## --------------------
 
@@ -32,8 +32,28 @@ help: ## Show this help
 
 
 --------------------: ## ------------------------------
+--------------------: ## *** RELEASE ***
+--------------------: ## ------------------------------
+release: ## Bump aixm-client/aixm-server version (patch by default, or `make release X.Y.Z`), commit and tag
+	@VERSION="$(filter-out release,$(MAKECMDGOALS))"; \
+	cd aixm-client && npm version "$${VERSION:-patch}" --no-git-tag-version --allow-same-version; \
+	cd ..; \
+	NEW_VERSION=$$(node -p "require('./aixm-client/package.json').version"); \
+	cd aixm-server && composer config version "$$NEW_VERSION" && cd ..; \
+	git add aixm-client/package.json aixm-client/package-lock.json aixm-server/composer.json; \
+	git commit -m "v$$NEW_VERSION"; \
+	git tag "v$$NEW_VERSION"; \
+	echo "Tagged v$$NEW_VERSION — push with: git push origin main --tags"
+
+%:
+	@:
+
+--------------------: ## ------------------------------
 --------------------: ## *** DEPLOY ***
 --------------------: ## ------------------------------
+build: ## Build all images locally from source (no registry)
+	$(docker_compose_bin) build
+
 pull: ## Pull all images referenced by the root docker-compose.yml
 	$(docker_compose_bin) pull
 

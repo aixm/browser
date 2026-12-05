@@ -87,10 +87,9 @@ make update
 ## Deploying a release
 
 Production deployment (`browser.aixm.aero`) is automated via GitHub Actions
-(`.github/workflows/deploy.yml`) — no manual rebuilding on the server.
-Pushing a version tag builds and pushes all Docker images to
-[GHCR](https://ghcr.io), then deploys to the droplet once a maintainer
-approves it.
+(`.github/workflows/deploy.yml`) — no Docker registry involved. Pushing a
+version tag SSHes into the droplet, checks out the tag there, and builds
+all Docker images directly on the server from source.
 
 ### Cutting a release
 1. Merge your changes into `main`.
@@ -99,16 +98,9 @@ approves it.
    git tag -a vX.Y.Z -m "Short description of the release"
    git push origin vX.Y.Z
    ```
-3. Watch the **Actions** tab: lint → build & push `aixm-server`/`aixm-client`
-   images in parallel → `deploy` (waits for approval).
-
-### Approving a deployment
-Once both build jobs succeed, the `deploy` job pauses waiting for review:
-1. Open the running workflow under the **Actions** tab.
-2. Click **Review deployments**, select the `production` environment.
-3. **Approve and deploy** to let it proceed and SSH-deploy to the droplet,
-   or **Reject** to cancel the run (the previous deployment keeps running
-   untouched).
+3. Watch the **Actions** tab: `lint-server`/`lint-client` in parallel →
+   `deploy` (SSHes in, builds on the droplet, starts containers, runs
+   migrations) — no manual approval step.
 
 ### Rolling back
 If a release misbehaves, SSH to the droplet and redeploy the last
@@ -116,7 +108,7 @@ known-good tag:
 ```shell script
 cd <deploy path>
 git fetch --tags && git checkout v<previous-good-version>
-make pull && make start && make migrate
+make build && make start && make migrate
 ```
 
 ### Backup DB data

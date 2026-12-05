@@ -2,7 +2,10 @@ services:
 
   aixm-client:
     container_name: aixm-client
-    image: ghcr.io/aixm/aixm-client:latest
+    image: aixm-client:local
+    build:
+      context: ./aixm-client
+      dockerfile: ./docker/nginx/Dockerfile
     restart: unless-stopped
     depends_on:
       - aixm-proxy
@@ -11,7 +14,10 @@ services:
 
   aixm-server:
     container_name: aixm-server
-    image: ghcr.io/aixm/aixm-server:latest
+    image: aixm-server:local
+    build:
+      context: ./aixm-server
+      dockerfile: ./docker/php-fpm/Dockerfile
     restart: unless-stopped
     volumes:
       - ./.env:/var/www/.env
@@ -25,7 +31,7 @@ services:
 
   aixm-queue:
     container_name: aixm-queue
-    image: ghcr.io/aixm/aixm-server:latest
+    image: aixm-server:local
     restart: unless-stopped
     volumes:
       - ./.env:/var/www/.env
@@ -38,7 +44,10 @@ services:
 
   aixm-nginx:
     container_name: aixm-nginx
-    image: ghcr.io/aixm/aixm-nginx:latest
+    image: aixm-nginx:local
+    build:
+      context: ./aixm-server
+      dockerfile: ./docker/nginx/Dockerfile
     restart: unless-stopped
     volumes:
       - ./aixm-server/storage:/var/www/storage:ro
@@ -49,7 +58,10 @@ services:
 
   aixm-postgres:
     container_name: aixm-postgres
-    image: ghcr.io/aixm/aixm-postgres:latest
+    image: aixm-postgres:local
+    build:
+      context: ./aixm-server
+      dockerfile: ./docker/postgres/Dockerfile
     restart: unless-stopped
     ports:
       - "127.0.0.1:${DOCKER_DBPORT}:5432"
@@ -66,7 +78,7 @@ services:
 
   aixm-redis:
     container_name: aixm-redis
-    image: ghcr.io/aixm/aixm-redis:latest
+    image: aixm-redis:local
     build:
       context: .
       dockerfile: ./aixm-server/docker/redis/Dockerfile
@@ -78,7 +90,7 @@ services:
 
   aixm-proxy:
     container_name: aixm-proxy
-    image: ghcr.io/aixm/aixm-nginx:latest
+    image: aixm-nginx:local
     restart: unless-stopped
     ports: [ "${CLIENT_WEBPORT}:80" ]
     volumes:

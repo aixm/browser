@@ -1,4 +1,4 @@
-name: Build, push and deploy
+name: Build and deploy
 
 on:
   push:
@@ -8,11 +8,10 @@ on:
 
 permissions:
   contents: read
-  packages: write
 
 jobs:
-  build-server:
-    name: Build & push aixm-server images
+  lint-server:
+    name: Lint aixm-server
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -34,15 +33,8 @@ jobs:
  #       working-directory: aixm-server
  #       run: vendor/bin/pint --test
 
-      - name: Build and push images
-        working-directory: aixm-server
-        env:
-          REGISTRY_USERNAME: ${{ github.actor }}
-          REGISTRY_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
-        run: make build
-
-  build-client:
-    name: Build & push aixm-client image
+  lint-client:
+    name: Lint aixm-client
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -64,18 +56,10 @@ jobs:
         working-directory: aixm-client
         run: npm run lint
 
-      - name: Build and push image
-        working-directory: aixm-client
-        env:
-          REGISTRY_USERNAME: ${{ github.actor }}
-          REGISTRY_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
-        run: make build
-
   deploy:
-    name: Deploy to the droplet
-    needs: [build-server, build-client]
+    name: Build on the droplet and deploy
+    needs: [lint-server, lint-client]
     runs-on: ubuntu-latest
-    environment: production
     steps:
       - name: SSH deploy
         uses: appleboy/ssh-action@v1
@@ -87,6 +71,6 @@ jobs:
             cd ${{ secrets.DEPLOY_PATH }}
             git fetch --tags
             git checkout ${{ github.ref_name }}
-            make pull
+            make build
             make start
             make migrate
